@@ -1,0 +1,36 @@
+[package]
+name = "omnios-kernel"
+version = "0.1.0"
+edition = "2021"
+authors = ["OmniOS Team <team@omnios.dev>"]
+description = "Kernel do OmniOS - Sistema operacional hobby em Rust"
+license = "MIT"
+repository = "https://github.com/seu-usuario/omnios"
+keywords = ["os", "kernel", "rust", "x86_64", "bootloader"]
+categories = ["os", "system"]
+
+[dependencies]
+bootloader = "0.10"
+x86_64 = "0.14"
+spin = "0.9"
+uart_16550 = "0.2"
+pic8259 = "0.10"
+pc-keyboard = "0.7"
+lazy_static = "1.5"
+conquer-once = "0.4"
+linked_list_allocator = "0.10"
+log = "0.4"
+
+[build-dependencies]
+bootloader = "0.10"
+
+[profile.dev]
+opt-level = 0
+debug = true
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = true
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,23 @@
+[workspace]
+members = ["kernel"]
+
+[workspace.package]
+edition = "2021"
+authors = ["OmniOS Team <team@omnios.dev>"]
+description = "Sistema operacional hobby em Rust com fusão WML"
+license = "MIT"
+repository = "https://github.com/seu-usuario/omnios"
+keywords = ["os", "kernel", "rust", "x86_64", "bootloader"]
+categories = ["os", "system"]
+
+[workspace.dependencies]
+bootloader = "0.10"
+x86_64 = "0.14"
+spin = "0.9"
+uart_16550 = "0.2"
+pic8259 = "0.10"
+pc-keyboard = "0.7"
+lazy_static = "1.5"
+conquer-once = "0.4"
+linked_list_allocator = "0.10"
+log = "0.4"
